@@ -47,10 +47,9 @@ Typical tickers in `prices` (human USD) and related `pairs`:
 | `ETH` / `BNB` / `SOL` | Major spot USD | Same primary CEX median (+ per-pair backup when primary=0) |
 | `ZEC` / `XMR` / `DASH` | Privacy cohort USD | Same pattern; soft-skip delisted/geofenced venues |
 | `PDC` (`PDC_USD`) | Privacy Data Coin USD | **Trade open book** BTCX↔PDC × `BTCX_USD` (`trade_book`) — not a fixed env default |
-| `ARQX` (`ARQX_USD`) | Wrapped Arqma USD | Median of CoinGecko + CoinMarketCap + Trade book BTCX↔ARQX when available |
 | `PDCX` / `PDCx` | Oracle fee CA | 1:1 with PDC when published (fee wrap, not a CEX spot) |
 
-Cross rates also appear under `pairs` (e.g. `PDC_BTCX`, `ARQX_BTCX`). Prefer live JSON over any number hard-coded in this page.
+Cross rates also appear under `pairs` (e.g. `PDC_BTCX`). Prefer live JSON over any number hard-coded in this page.
 
 ### Primary venues and quorum
 
@@ -70,7 +69,7 @@ Binance, Kraken, Coinbase, Bitstamp, OKX, Bybit.
 | `status` | Meaning |
 | --- | --- |
 | `verified` | Required pairs present and BTC primary quorum met; signature present |
-| `degraded` | Published with reduced source quality (e.g. BTC backup-only, optional ARQX miss) — still signed; treat with care |
+| `degraded` | Published with reduced source quality (e.g. BTC backup-only) — still signed; treat with care |
 | `unavailable` | Do not treat as a usable verified book |
 
 Also check `sequence` (monotonic), `updatedAt` (unix seconds), and `maxAgeSec` (default **120**). Stale feeds must be rejected by clients.
@@ -92,7 +91,7 @@ If Oracle verification fails and legacy fallback is off, Trade should fail close
 
 ## PDCx — fee asset for oracle attestation
 
-Some Oracle / sidechain attestation flows charge fees in **PDCX** (on-chain ticker **PDCx**), a confidential asset on PDC. This is a **same-L1** wrap of native PDC (not Bitcoin / Arqma).
+Some Oracle / sidechain attestation flows charge fees in **PDCX** (on-chain ticker **PDCx**), a confidential asset on PDC. This is a **same-L1** wrap of native PDC (not a cross-chain Bitcoin wrap).
 
 | Item | Value |
 | --- | --- |

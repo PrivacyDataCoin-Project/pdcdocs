@@ -12,7 +12,7 @@ Wrap and unwrap native coins on the [Bridge](bridge.md). HTTP endpoints for moni
 | --- | --- |
 | Open the UI | [trade.privacydatacoin.com](https://trade.privacydatacoin.com/) |
 | Connect a wallet | [PDC Companion](companion.md) → **Connect Wallet** |
-| Wrap / unwrap BTCX or ARQX | [Bridge](bridge.md) (`/bridge`) |
+| Wrap / unwrap BTCX or PDCX | [Bridge](bridge.md) (`/bridge`) |
 | Trade pairs (Ionic Swap order book) | Exchange / pair pages |
 | Easy Swap | `/swap` — rate from the live ticker mid/last |
 | Public ticker / USD prices | [Trade API](api.md) |
@@ -22,9 +22,8 @@ Wrap and unwrap native coins on the [Bridge](bridge.md). HTTP endpoints for moni
 | Pair | Notes |
 | --- | --- |
 | `PDC-BTCX` | Native PDC vs wrapped Bitcoin |
-| `ARQX-BTCX` | Wrapped Arqma vs BTCX |
 
-Wrap assets (BTCX, ARQX) are confidential assets on PDC. Ordinary transfers hide amounts. How mint and burn work: [Bridge](bridge.md).
+Wrap assets such as BTCX are confidential assets on PDC. Ordinary transfers hide amounts. How mint and burn work: [Bridge](bridge.md).
 
 ## Trading fees
 
@@ -33,7 +32,7 @@ Platform trading fees are paid in **native PDC**, separate from Ionic **network 
 | Market | Taker trading fee | Maker |
 | --- | --- | --- |
 | Native PDC pairs (e.g. `PDC-BTCX`) | **0** | **0** |
-| Wrap hubs (e.g. `ARQX-BTCX`) | **0.01 PDC flat + 0.10%** of PDC notional | **0** |
+| Wrap hub pairs | **0.01 PDC flat + 0.10%** of PDC notional | **0** |
 
 Live schedule: `GET /api/trade-fees`. Quote before take: `GET /api/trade-fees/quote`.
 
@@ -93,7 +92,7 @@ Live book-quality flags (for monitors): `GET /api/health` → `proposalVerify` (
 
 ## Related
 
-- [Bridge](bridge.md) — BTC→BTCX, ARQ→ARQX, custody
+- [Bridge](bridge.md) — BTC→BTCX, PDC→PDCX, custody
 - [Trade API](api.md) — ticker, fees, bridge HTTP routes
 - [PDC Companion](companion.md) — browser extension
 - [Confidential assets](../build/assets.md) — how tokens work on PDC

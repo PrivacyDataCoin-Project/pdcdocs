@@ -52,7 +52,6 @@ The Assets list shows balances for assets on the public whitelist (and any you a
 | --- | --- |
 | PDC | Native coin |
 | BTCX | Wrapped Bitcoin (Bridge) |
-| ARQX | Wrapped Arqma (Bridge) |
 | PDCX | Wrapped / fee-token PDC (display name in GUI) |
 
 The sidebar can show a USD portfolio mark. The GUI loads marks from the explorer `pdc_market` feed (Trade-backed prices with CORS allowed for the desktop WebEngine). Direct Trade `/api/prices/usd` is allow-listed and is not the path the GUI uses.

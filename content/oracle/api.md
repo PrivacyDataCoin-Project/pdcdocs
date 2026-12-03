@@ -37,7 +37,7 @@ curl -sS 'https://oracle.privacydatacoin.com/api/prices/usd'
 | --- | --- |
 | `schemaVersion` | `1` for the Trade feed |
 | `updatedAt` | Unix seconds of the publish |
-| `prices` | Map of ticker → USD float (`BTCX`, `PDC`, `ARQX`, `ETH`, `BNB`, `SOL`, `ZEC`, `XMR`, `DASH`, …) |
+| `prices` | Map of ticker → USD float (`BTCX`, `PDC`, `ETH`, `BNB`, `SOL`, `ZEC`, `XMR`, `DASH`, …) |
 | `pairs` | Explicit pair keys (`BTC_USD`, `BTCX_USD`, `PDC_USD`, `ETH_USD`, …, `PDC_BTCX`, …) |
 | `status` | `verified` \| `degraded` \| `unavailable` (`verified` needs BTC primary quorum ≥ 3) |
 | `sequence` | Monotonic publish counter |

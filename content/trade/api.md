@@ -18,12 +18,11 @@ Exchange-style human floats for third-party monitors:
 
 ```bash
 curl -s 'https://api.trade.privacydatacoin.com/api/ticker?symbol=PDC-BTCX'
-curl -s 'https://api.trade.privacydatacoin.com/api/ticker?symbol=ARQX-BTCX'
 ```
 
 | Field | Meaning |
 | --- | --- |
-| `symbol` | e.g. `PDC-BTCX`, `ARQX-BTCX` |
+| `symbol` | e.g. `PDC-BTCX` |
 | `last` | Last fill price (null if no trades yet) |
 | `bid` / `ask` | Best open book prices |
 | `high24h` / `low24h` / `volume24hBase` / `change24hPct` | 24h stats when fills exist |
@@ -38,7 +37,7 @@ USD reference (spot-style, not necessarily last trade):
 curl -s 'https://api.trade.privacydatacoin.com/api/prices/usd'
 ```
 
-Example shape: `{ "updatedAt": …, "prices": { "PDC": …, "BTCX": …, "ARQX": …, "ETH": …, … }, "source": "oracle", "status": "verified", "sequence": … }` — when Trade consumes the signed [Oracle](../oracle/oracle.md) feed, `source` is `oracle`. `BTCX` tracks Bitcoin USD from primary CEX (quorum 3); `PDC` comes from the Trade book path via Oracle; majors/privacy (ETH, BNB, SOL, ZEC, XMR, DASH) appear when published. Direct publisher: `https://oracle.privacydatacoin.com/api/prices/usd` ([Oracle API](../oracle/api.md)); methodology: [oracle.privacydatacoin.com/methodology](https://oracle.privacydatacoin.com/methodology).
+Example shape: `{ "updatedAt": …, "prices": { "PDC": …, "BTCX": …, "ETH": …, … }, "source": "oracle", "status": "verified", "sequence": … }` — when Trade consumes the signed [Oracle](../oracle/oracle.md) feed, `source` is `oracle`. `BTCX` tracks Bitcoin USD from primary CEX (quorum 3); `PDC` comes from the Trade book path via Oracle; majors/privacy (ETH, BNB, SOL, ZEC, XMR, DASH) appear when published. Direct publisher: `https://oracle.privacydatacoin.com/api/prices/usd` ([Oracle API](../oracle/api.md)); methodology: [oracle.privacydatacoin.com/methodology](https://oracle.privacydatacoin.com/methodology).
 
 ## Market data (public)
 
@@ -60,7 +59,6 @@ Asset ids (mainnet, from Trade allowlist):
 | --- | --- | --- |
 | PDC | 12 | `d6329b5b1f7c0805b5c345f4957554002a2f557845f64d7645dae0e051a6498a` |
 | BTCX | 8 | `c2bf0410873b49ec7e7dd19d62bca9625d80cd3123670a67b48d997d3127426d` |
-| ARQX | 9 | `d59ca1b363d5f44e0f087d9549b734815fbc2a6ab49ef0a877ccd910b1a1b9c3` |
 | PDCX | 8 | `5292b7984565b21d47e456c381973b700738b9819f9e96b841f68cfa116774bd` |
 
 Prefer `/api/ticker` when you need human floats. Pair-stats and book still use the internal quote-per-base scale (×10¹² with decimal adjustment).
@@ -72,7 +70,7 @@ Prefer `/api/ticker` when you need human floats. Pair-stats and book still use t
 | GET | `/api/trade-fees` | Schedule: flat + bps, treasury, mint sweep policy |
 | GET | `/api/trade-fees/quote` | Preview fee for an offer/want slice |
 
-Hub wrap markets (e.g. `ARQX-BTCX`): taker pays **0.01 PDC flat + 0.10%** of PDC notional to the fee treasury; maker **0**. Native `*/PDC` markets: trading fee **0**. Ionic gas (~0.01 PDC) is separate. User flow: [Trade](trade.md#trading-fees).
+Hub wrap markets: taker pays **0.01 PDC flat + 0.10%** of PDC notional to the fee treasury; maker **0**. Native `*/PDC` markets: trading fee **0**. Ionic gas (~0.01 PDC) is separate. User flow: [Trade](trade.md#trading-fees).
 
 Authenticated: `GET/POST /api/matches/:id/fee` after the taker transfers PDC and submits `feeTxId`.
 
@@ -87,11 +85,11 @@ Catalog and BTCX (unprefixed paths stay first-class):
 | GET | `/api/bridge/history?limit=&type=mint\|burn\|all` | Redacted BTCX mint/burn list |
 | GET | `/api/bridge/deposit/by-txid/:txid` | Redacted BTCX deposit lookup |
 
-Universal wrap slug API (`slug` from assets, e.g. `arqx`; `btcx` aliases BTCX):
+Universal wrap slug API (`slug` from assets, e.g. `pdcx`; `btcx` aliases BTCX):
 
 | Method | Path | Notes |
 | --- | --- | --- |
-| GET | `/api/bridge/:slug/status` | Per-wrap status (ARQX: confirmations, pool/liability, watcher) |
+| GET | `/api/bridge/:slug/status` | Per-wrap status (confirmations, pool/liability, watcher) |
 | GET | `/api/bridge/:slug/history` | Redacted mint/burn for that wrap |
 | POST | `/api/bridge/:slug/deposit` | JWT — create invoice |
 | GET | `/api/bridge/:slug/deposits` | JWT — list |
@@ -129,7 +127,7 @@ Response includes `proposalVerify` (order-book quality gates: verify mode, open-
 ## Related
 
 - [Trade](trade.md) — exchange, fees, Easy Swap, firm vs indicative offers
-- [Bridge](bridge.md) — BTCX + ARQX + PDCX wrap flows
+- [Bridge](bridge.md) — BTCX + PDCX wrap flows
 - [Oracle](../oracle/oracle.md) — signed USD publisher
 - [Confidential assets](../build/assets.md) — on-chain tokens
 - [Node RPC](../build/rpc.md) — local `pdcd` JSON-RPC (not the Trade HTTP API)

@@ -129,7 +129,7 @@ Release notes and tagged builds: [PrivacyDataCoin-Project/pdc_web3 releases](htt
 ## Related
 
 - [Trade](trade.md) — exchange, fees, Easy Swap
-- [Bridge](bridge.md) — BTCX and ARQX wrap flows
+- [Bridge](bridge.md) — BTCX and PDCX wrap flows
 - [Trade API](api.md) — JWT auth and public endpoints
 - [GUI](../wallets/gui.md) — desktop wallet and `simplewallet`
 - [iOS](../wallets/ios.md) — phone wallet (no Companion RPC)
