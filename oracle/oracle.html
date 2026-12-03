@@ -286,18 +286,13 @@
 <td><strong>Trade open book</strong> BTCX↔PDC × <code>BTCX_USD</code> (<code>trade_book</code>) — not a fixed env default</td>
 </tr>
 <tr>
-<td><code>ARQX</code> (<code>ARQX_USD</code>)</td>
-<td>Wrapped Arqma USD</td>
-<td>Median of CoinGecko + CoinMarketCap + Trade book BTCX↔ARQX when available</td>
-</tr>
-<tr>
 <td><code>PDCX</code> / <code>PDCx</code></td>
 <td>Oracle fee CA</td>
 <td>1:1 with PDC when published (fee wrap, not a CEX spot)</td>
 </tr>
 </tbody>
 </table>
-<p>Cross rates also appear under <code>pairs</code> (e.g. <code>PDC_BTCX</code>, <code>ARQX_BTCX</code>). Prefer live JSON over any number hard-coded in this page.</p>
+<p>Cross rates also appear under <code>pairs</code> (e.g. <code>PDC_BTCX</code>). Prefer live JSON over any number hard-coded in this page.</p>
 <h3 id="primary-venues-and-quorum">Primary venues and quorum</h3>
 <p><strong>Primary exchanges</strong> (authoritative samples for BTC/BTCX and the major/privacy USD pairs):</p>
 <p>Binance, Kraken, Coinbase, Bitstamp, OKX, Bybit.</p>
@@ -342,7 +337,7 @@
 </tr>
 <tr>
 <td><code>degraded</code></td>
-<td>Published with reduced source quality (e.g. BTC backup-only, optional ARQX miss) — still signed; treat with care</td>
+<td>Published with reduced source quality (e.g. BTC backup-only) — still signed; treat with care</td>
 </tr>
 <tr>
 <td><code>unavailable</code></td>
@@ -364,7 +359,7 @@
 </ol>
 <p>If Oracle verification fails and legacy fallback is off, Trade should fail closed (e.g. <strong>503</strong>), not invent zeros.</p>
 <h2 id="pdcx-fee-asset-for-oracle-attestation">PDCx — fee asset for oracle attestation</h2>
-<p>Some Oracle / sidechain attestation flows charge fees in <strong>PDCX</strong> (on-chain ticker <strong>PDCx</strong>), a confidential asset on PDC. This is a <strong>same-L1</strong> wrap of native PDC (not Bitcoin / Arqma).</p>
+<p>Some Oracle / sidechain attestation flows charge fees in <strong>PDCX</strong> (on-chain ticker <strong>PDCx</strong>), a confidential asset on PDC. This is a <strong>same-L1</strong> wrap of native PDC (not a cross-chain Bitcoin wrap).</p>
 <table>
 <thead>
 <tr>

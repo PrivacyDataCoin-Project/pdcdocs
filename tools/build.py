@@ -81,7 +81,7 @@ SUMMARIES = {
     "matrix/messenger": "Claim a Matrix account with your PDC alias, sign in on matrix.privacydatacoin.com, and use E2EE chat with the Telegram bridge.",
     "use/messenger": "Moved to the Matrix section (legacy URL).",
     "trade/trade": "Exchange, hub fees, Easy Swap, Matches, and firmer order-book offers.",
-    "trade/bridge": "Wrap BTC→BTCX and ARQ→ARQX; custody and safety.",
+    "trade/bridge": "Wrap BTC→BTCX and PDC→PDCX; custody and safety.",
     "trade/api": "Public Trade HTTP API — ticker, fees, bridge routes.",
     "trade/companion": "Browser extension that connects Trade to a local PDC wallet.",
     "oracle/oracle": "Signed USD feed — CEX quorum, trade_book PDC, methodology links.",

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bridge · PDC Docs</title>
-  <meta name="description" content="Wrap BTC→BTCX and ARQ→ARQX; custody and safety. Privacy Data Coin (PDC) documentation.">
+  <meta name="description" content="Wrap BTC→BTCX and PDC→PDCX; custody and safety.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
   <meta name="author" content="Privacy Data Coin">
   <meta name="theme-color" content="#05060d">
@@ -16,13 +16,13 @@
   <meta property="og:site_name" content="PDC Docs">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Bridge · PDC Docs">
-  <meta property="og:description" content="Wrap BTC→BTCX and ARQ→ARQX; custody and safety. Privacy Data Coin (PDC) documentation.">
+  <meta property="og:description" content="Wrap BTC→BTCX and PDC→PDCX; custody and safety.">
   <meta property="og:url" content="https://docs.privacydatacoin.com/trade/bridge.html">
   <meta property="og:image" content="https://docs.privacydatacoin.com/graphics/pdc-logo.png">
   <meta property="og:image:alt" content="Privacy Data Coin">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Bridge · PDC Docs">
-  <meta name="twitter:description" content="Wrap BTC→BTCX and ARQ→ARQX; custody and safety. Privacy Data Coin (PDC) documentation.">
+  <meta name="twitter:description" content="Wrap BTC→BTCX and PDC→PDCX; custody and safety.">
   <meta name="twitter:image" content="https://docs.privacydatacoin.com/graphics/pdc-logo.png">
   <link rel="icon" href="../favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="../graphics/pdc-logo.png">
@@ -72,7 +72,7 @@
   "@type": "TechArticle",
   "headline": "Bridge",
   "name": "Bridge",
-  "description": "Wrap BTC→BTCX and ARQ→ARQX; custody and safety. Privacy Data Coin (PDC) documentation.",
+  "description": "Wrap BTC→BTCX and PDC→PDCX; custody and safety.",
   "url": "https://docs.privacydatacoin.com/trade/bridge.html",
   "mainEntityOfPage": "https://docs.privacydatacoin.com/trade/bridge.html",
   "isPartOf": {
@@ -215,13 +215,6 @@
 <td><code>PDC-BTCX</code></td>
 </tr>
 <tr>
-<td>ARQ</td>
-<td><strong>ARQX</strong></td>
-<td>9</td>
-<td>Live (Arqma wallet-rpc)</td>
-<td><code>ARQX-BTCX</code></td>
-</tr>
-<tr>
 <td>PDC</td>
 <td><strong>PDCX</strong></td>
 <td>8</td>
@@ -238,7 +231,7 @@ Withdraw: burn wrap CA on PDC →  verify burn on-chain     →  pay native on L
 </code></pre>
 <ol>
 <li>Connect Companion and open <strong>Bridge</strong>.</li>
-<li>Pick a tab (<strong>BTC→BTCX</strong>, <strong>ARQ→ARQX</strong>, or <strong>PDC→PDCX</strong>).</li>
+<li>Pick a tab (<strong>BTC→BTCX</strong> or <strong>PDC→PDCX</strong>).</li>
 <li>Create a deposit invoice (or start a withdraw).</li>
 <li>After mint, trade on <a href="trade.html">Trade</a> Exchange / Easy Swap. Hub pairs may require a PDC taker fee before Accept.</li>
 </ol>
@@ -287,25 +280,8 @@ Withdraw: burn wrap CA on PDC →  verify burn on-chain     →  pay native on L
 <p>Production today is still an <strong>operator-hosted</strong> deployment (Trade + ceremony agents + bitcoind + pdcd). Public status exposes whether TSS is ready, <code>withdrawFeeSats</code>, peg fields (<code>tssPoolSats</code>, liability, <code>currentSupplySats</code>, <code>pegOk</code>), and bitcoind sync progress.</p>
 <p>While Bitcoin is in initial block download (IBD), deposits and withdrawals can still proceed when the operator enables <strong>Esplora</strong> watch and broadcast fallback. Status may show IBD progress; treat pause flags and <code>depositEnabled</code> / <code>withdrawEnabled</code> as authoritative.</p>
 <p>Status: <code>GET /api/bridge/status</code>. History: <code>GET /api/bridge/history</code>.</p>
-<h2 id="arq-arqx-arqma-wrap">ARQ → ARQX (Arqma wrap)</h2>
-<p>ARQX is wrapped Arqma on PDC (9 decimals). The Bridge tab <strong>ARQ→ARQX</strong> is live when <code>GET /api/bridge/arqx/status</code> shows <code>depositEnabled</code> / <code>withdrawEnabled</code>.</p>
-<h3 id="deposit_1">Deposit</h3>
-<ol>
-<li>Create an invoice on the ARQX tab. The bridge allocates a <strong>unique Arqma subaddress</strong> (or integrated address) for that invoice — not a shared memo like Bitcoin OP_RETURN.</li>
-<li>Send native <strong>ARQ</strong> from your Arqma wallet to that deposit address. Addresses are single-use; do not reuse a retired invoice address.</li>
-<li>Wait for confirmations (<code>minConfirmations</code> on ARQX status — currently <strong>10</strong>). The UI shows confirmation progress.</li>
-<li>After the watcher confirms the transfer and mint rules pass, <strong>ARQX</strong> is minted to your PDC address.</li>
-</ol>
-<h3 id="withdraw_1">Withdraw</h3>
-<ol>
-<li>Enter an Arqma payout address and the ARQX amount.</li>
-<li>Burn ARQX on PDC and complete the Bridge withdraw flow (same burn-verify idea as BTCX; follow the UI for the wrap slug).</li>
-<li>Native ARQ is paid out from the wrap custody wallet when reserves and status allow.</li>
-</ol>
-<p>Pool / liability fields on ARQX status (<code>poolAtomic</code>, <code>liabilityAtomic</code>, <code>reservesOk</code>) are the peg check for this wrap. Public history: <code>GET /api/bridge/arqx/history</code>.</p>
-<p>After minting ARQX, trade it on <a href="trade.html">Trade</a> against <strong>BTCX</strong> (<code>ARQX-BTCX</code>).</p>
 <h2 id="pdc-pdcx-oracle-fee-ca">PDC → PDCX (oracle fee CA)</h2>
-<p><strong>PDCX</strong> (on-chain ticker <strong>PDCx</strong>) is a 1:1 wrap of native PDC used as the Oracle attestation fee asset. It is <strong>same-L1</strong> (not Bitcoin / Arqma). Mainnet status (2026-10-22): <strong><code>mode=live</code></strong> with auto mint on confirmed deposit and burn→PDC payout (<code>emitBurnEnabled=true</code>).</p>
+<p><strong>PDCX</strong> (on-chain ticker <strong>PDCx</strong>) is a 1:1 wrap of native PDC used as the Oracle attestation fee asset. It is <strong>same-L1</strong> (not a cross-chain Bitcoin wrap). Mainnet status (2026-10-22): <strong><code>mode=live</code></strong> with auto mint on confirmed deposit and burn→PDC payout (<code>emitBurnEnabled=true</code>).</p>
 <ol>
 <li>Open Bridge → <strong>PDC→PDCX</strong> (status: <code>GET /api/bridge/pdcx/status</code>).</li>
 <li>Create a deposit and send <strong>native PDC</strong> to the custody address in the UI.</li>
@@ -317,7 +293,6 @@ Withdraw: burn wrap CA on PDC →  verify burn on-chain     →  pay native on L
 <ul>
 <li>Never paste seed phrases into Trade or any website.</li>
 <li>BTC deposits: always use the invoice <strong>OP_RETURN</strong>. A plain send to the shared TSS address without the memo may not mint.</li>
-<li>ARQ deposits: send only to the <strong>invoice subaddress</strong> shown for that deposit; do not reuse old addresses.</li>
 <li>Prefer Bridge status for live mins, maxes, fees, and pause flags before sending funds.</li>
 <li>There is no public mint RPC — only the bridge worker mints wrap CAs after a confirmed native deposit (and custody rules).</li>
 </ul>
@@ -345,11 +320,6 @@ Withdraw: burn wrap CA on PDC →  verify burn on-chain     →  pay native on L
 <li><a href="#deposit">Deposit</a></li>
 <li><a href="#withdraw">Withdraw</a></li>
 <li><a href="#custody-and-sync">Custody and sync</a></li>
-</ul>
-</li>
-<li><a href="#arq-arqx-arqma-wrap">ARQ → ARQX (Arqma wrap)</a><ul>
-<li><a href="#deposit_1">Deposit</a></li>
-<li><a href="#withdraw_1">Withdraw</a></li>
 </ul>
 </li>
 <li><a href="#pdc-pdcx-oracle-fee-ca">PDC → PDCX (oracle fee CA)</a></li>
